@@ -1,0 +1,2517 @@
+<style>
+    #paramHierarchyScopeBar {
+        display: none !important;
+    }
+
+    :root {
+        --card-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+    }
+
+    #paramContainer {
+        margin-top: 24px;
+        padding: 0 15px;
+    }
+
+    #paramContainer th {
+        cursor: pointer;
+        /* Indicate clickable headers for sorting */
+    }
+
+    /* Make table header more prominent */
+    #paramContainer thead th {
+        background-color: var(--primary-color, var(--primary-color)) !important;
+        color: white;
+        font-weight: bold;
+    }
+
+    /* Give table a 3D shadow effect */
+    #paramContainer .shadow {
+        box-shadow: var(--card-shadow) !important;
+    }
+
+    /* Container with less horizontal margin */
+    #paramContainer .custom-container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Material Symbols configuration */
+    #paramContainer .material-symbols-outlined {
+        font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+    }
+
+    /* Searchable dropdown styles */
+    #paramContainer .autocomplete-wrapper {
+        position: relative;
+    }
+
+    #paramContainer .autocomplete-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 99999;
+        min-width: 100%;
+        width: max-content;
+        max-width: 90vw;
+        max-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        border-radius: 0 0 12px 12px;
+        border: 1px solid #e0e0e0;
+        border-top: none;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        background: #fff;
+        opacity: 0;
+        transition: max-height 0.25s ease, opacity 0.2s ease;
+        pointer-events: none;
+    }
+
+    #paramContainer .autocomplete-suggestions.open {
+        max-height: 220px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .autocomplete-suggestions .list-group-item {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 14px;
+        font-size: 14px;
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .autocomplete-suggestions .list-group-item:hover {
+        background-color: #f0f6fa;
+    }
+
+    h1 {
+        font-size: 25px;
+        margin-top: 10px;
+    }
+
+    /* Filter card container */
+    #paramContainer .col-md-3 {
+        padding: 0 8px;
+    }
+
+    #paramContainer .col-md-3 .filter-card {
+        background: #fff;
+        border: 1px solid #b2bed7;
+        border-radius: 12px;
+        padding: 10px 14px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #paramContainer .col-md-3 .filter-card:hover {
+        border-color: var(--primary-color);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(26, 116, 153, 0.15);
+    }
+
+    #paramContainer .col-md-3 .filter-card:focus-within {
+        border-color: var(--primary-color);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(26, 116, 153, 0.12);
+    }
+
+    #paramContainer .col-md-3 .filter-card .form-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a9bb0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+    }
+
+    h1 {
+        font-size: 25px;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Style the inputs inside filter cards */
+    #paramContainer .filter-card input.form-control {
+        border: none !important;
+        padding: 0 !important;
+        height: auto;
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+        background: transparent;
+        box-shadow: none !important;
+        outline: none;
+    }
+
+    #paramContainer .filter-card input.form-control::placeholder {
+        color: #1e293b;
+        font-weight: 700;
+        opacity: 1;
+    }
+
+    /* Dropdown arrow for SearchFilter */
+    #paramContainer .autocomplete-wrapper {
+        display: flex;
+        align-items: center;
+    }
+
+    #paramContainer .autocomplete-wrapper input.form-control {
+        flex: 1;
+    }
+
+    #paramContainer .autocomplete-wrapper .dropdown-arrow {
+        font-size: 20px;
+        color: #64748b;
+        pointer-events: none;
+        margin-left: 4px;
+        transition: transform 0.3s ease;
+    }
+
+    /* Apply a visible border and border-radius to all form-control inputs in the param container */
+    #paramContainer input.form-control {
+        border: 2px solid #000000;
+        border-radius: 0.25rem;
+    }
+
+    /* Enhanced action buttons */
+    .action-btn {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .action-btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #resetBtn {
+        background-color: #F47174;
+        color: white;
+    }
+
+    #resetBtn:hover {
+        background-color: #e05e61;
+    }
+
+    #refreshBtn {
+        background-color: #059669;
+        color: white;
+    }
+
+    #refreshBtn:hover {
+        background-color: #065f46;
+    }
+
+    /* Custom styling for dynamically created buttons */
+    .custom-btn {
+        height: 38px;
+        /* Adjust as needed */
+        margin-left: 5px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .custom-btn:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .custom-btn:active {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        transform: translateY(2px);
+    }
+
+    /* NEW: Styles for metric boxes in the metrics container */
+    #metricContainer .metric-box {
+        background-color: #E3F2FD;
+        /* A light blue; adjust as needed for your theme */
+        border: 1px solid #90CAF9;
+        /* Subtle border */
+        border-radius: 12px;
+        /* Larger curves for a boxy look */
+        padding: 10px 15px;
+        margin: 5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #0D47A1;
+        /* Text color that goes well with the background */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        /* 3D shadow effect */
+    }
+
+    .table-container {
+        max-height: calc(100vh - 220px);
+        /* Maximum height, not fixed height */
+        min-height: auto;
+        /* Allow the container to shrink to content */
+    }
+
+    #dataTable td,
+    .table td {
+        color: #000000 !important;
+    }
+
+    #dataTable thead th {
+        position: sticky;
+        top: 0;
+        background-color: var(--primary-color) !important;
+        color: white;
+        z-index: 10;
+        text-align: center;
+    }
+
+    /* Eye icon column styling */
+    .view-icon-cell {
+        width: 50px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .view-icon {
+        color: var(--primary-color);
+        transition: color 0.2s;
+    }
+
+    .view-icon:hover {
+        color: #0D47A1;
+    }
+
+    /* Card styling */
+    .detail-card-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .detail-card-overlay.show {
+        opacity: 1;
+        display: flex;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        width: 90%;
+        max-width: 900px;
+        max-height: 80vh;
+        padding: 20px;
+        overflow-y: auto;
+        position: relative;
+        transform: translateY(-30px);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .detail-card.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .detail-card-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 800;
+        color: var(--primary-color, var(--primary-color));
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+    }
+
+    .detail-card-content {
+        width: 100%;
+    }
+
+    .detail-section {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid black;
+        gap: 20px;
+    }
+
+    .detail-field {
+        width: calc(50% - 10px);
+        margin-bottom: 8px;
+    }
+
+    .detail-label {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 0.95rem;
+    }
+
+    .detail-value {
+        word-break: break-word;
+        background-color: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 8px 12px;
+        min-height: 38px;
+        display: block;
+        width: 100%;
+        font-size: 0.9rem;
+        color: #333;
+        box-sizing: border-box;
+    }
+
+    .detail-table-section {
+        width: 100%;
+        margin-top: 30px;
+        /* border-top: 1px solid #eee; */
+        padding-top: 20px;
+    }
+
+    .detail-table-section table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+        border: 1px solid #dee2e6;
+    }
+
+    .detail-table-section th {
+        background-color: var(--primary-color, var(--primary-color)) !important;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 10px;
+        border: 1px solid #dee2e6;
+        white-space: nowrap;
+        font-weight: bold;
+    }
+
+    .detail-table-section td {
+        padding: 10px;
+        border: 1px solid #dee2e6;
+        white-space: nowrap;
+        background-color: #f5f5f5;
+    }
+
+    .close-card {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #777;
+    }
+
+    .close-card:hover {
+        color: #333;
+    }
+
+    /* Table wrapper for scrolling */
+    .table-wrapper {
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        margin-top: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .detail-field {
+            width: 100%;
+        }
+    }
+
+    /* Resizable columns */
+    #paramContainer .table-container {
+        overflow-x: auto;
+        /* Enable horizontal scrolling */
+    }
+
+    #dataTable {
+        table-layout: fixed;
+        /* Important for column resizing */
+    }
+
+    #dataTable th {
+        position: relative;
+        white-space: normal;
+        /* Allow text to wrap */
+        word-wrap: break-word;
+    }
+
+    #dataTable td {
+        white-space: normal;
+        /* Allow text to wrap */
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .resizer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 5px;
+        cursor: col-resize;
+        user-select: none;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .resizer:hover,
+    .resizing {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .resizing {
+        cursor: col-resize !important;
+    }
+
+    tbody tr {
+        background-color: #fff;
+        font-weight: 400;
+    }
+
+
+
+    /* Filter toggle button - circular */
+    .filter-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: var(--primary-color);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-toggle-btn:hover {
+        background-color: #155d7a;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .filter-toggle-btn .toggle-arrow {
+        font-size: 24px;
+        color: #ffffff;
+        transition: transform 0.3s ease;
+    }
+
+    .filter-toggle-btn.collapsed .toggle-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* Collapsible filter content */
+    .filter-collapsible {
+        max-height: 1000px;
+        overflow: visible;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        opacity: 1;
+    }
+
+    .filter-collapsible.collapsed {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+    <div id="paramContainer">
+        <div class="custom-container my-4">
+            <!-- 1) Title ... -->
+            <div class="d-flex align-items-center justify-content-center position-relative">
+                <h1 class="fw-bold" id="pageTitle" style="color: var(--primary-color);">
+                    <?!= pageTitle ?>
+                </h1>
+                <!-- Filter Toggle Button -->
+                <button id="filterToggleBtn" class="filter-toggle-btn" onclick="toggleFilters()" title="Toggle Filters"
+                    style="position: absolute; right: 0;">
+                    <span class="material-symbols-outlined toggle-arrow">keyboard_arrow_down</span>
+                </button>
+            </div>
+            <hr style="height: 3px; background-color: var(--primary-color); border: none;" />
+            <!-- 2) Sticky filter bar ... -->
+            <div id="filterBar" style="position: sticky; top: 0; z-index: 999; background: #fff; padding: 10px;">
+                <div class="filter-collapsible" id="filterCollapsible">
+                    <!-- Hierarchy & Under-working Employee Team Scope for Managers -->
+                    <div id="paramHierarchyScopeBar" class="mb-3" style="display: none;">
+                        <div class="p-2 px-3 d-flex flex-wrap align-items-center justify-content-between shadow-sm"
+                            style="background: linear-gradient(135deg, #eef7fb 0%, #e0f2fe 100%); border-radius: 10px; border-left: 4px solid var(--primary-color); min-height: 54px;">
+                            <div class="d-flex align-items-center gap-2 flex-wrap" style="flex: 1 1 auto;">
+                                <span class="material-symbols-outlined"
+                                    style="color: var(--primary-color); font-size: 22px;">account_tree</span>
+                                <label for="paramHierarchySelect"
+                                    style="font-weight: 700; color: #0f4d66; font-size: 13.5px; margin: 0; white-space: nowrap;">Under-working
+                                    Employee / Team:</label>
+                                <select id="paramHierarchySelect" class="form-select"
+                                    style="width: auto; min-width: 360px; max-width: 520px; height: 38px; font-size: 13.5px; font-weight: 600; border-radius: 8px; padding: 6px 36px 6px 12px; border: 1.5px solid #0f4d66; color: #0f4d66; background-color: #ffffff; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                                    <option value="all">🌐 All Hierarchy (Full Team)</option>
+                                </select>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-1 mt-md-0">
+                                <span class="badge" id="paramMembersBadge"
+                                    style="background-color: var(--primary-color); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 6px;">0
+                                    Members</span>
+                                <span class="badge bg-secondary" id="paramRecordsBadge"
+                                    style="font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 6px;">0
+                                    Records</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="filters"></div>
+                    <!-- Add a row that places Reset on the left, custom buttons on the right -->
+                    <div class="d-flex justify-content-between mb-3 mt-3 align-items-center">
+                        <div class="d-flex gap-3 align-items-center">
+                            <button id="resetBtn" class="action-btn">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">filter_alt_off</span>
+                                Reset Filters
+                            </button>
+                            <button id="refreshBtn" class="action-btn">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span> Refresh
+                            </button>
+                            <span id="lastRefreshedText" class="text-muted"
+                                style="font-size: 13px; font-weight: 500;">Refreshed now</span>
+                        </div>
+                        <!-- We'll populate custom buttons here -->
+                        <div id="customButtonsContainer" class="d-flex gap-2"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- NEW: Metrics Container (positioned between filter bar and table) -->
+            <div id="metricContainer" class="container my-3" style="padding-left: 0; margin-left: 0;"></div>
+            <!-- 3) Table container ... -->
+            <div class="shadow table-container" style="overflow: auto; margin-top: 1rem;">
+                <table class="table table-striped table-bordered table-hover" id="dataTable">
+                    <thead>
+                        <tr id="tableHeader" style="position: sticky; top: 0px; z-index: 9;"></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="detailCardOverlay" class="detail-card-overlay">
+        <div id="detailCard" class="detail-card">
+            <button id="closeCard" class="close-card">&times;</button>
+            <h3 id="detailCardTitle" class="detail-card-title">
+                <?!= pageTitle ?> Record Details
+            </h3>
+            <div id="detailCardContent" class="detail-card-content">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+    <script>
+        // These variables come from Code.gs
+        var columnIdentifiers = <?!= JSON.stringify(columnIdentifiers) ?>;
+        var filterTypesRaw = <?!= JSON.stringify(filterTypes) ?>;
+        var headers = <?!= JSON.stringify(headers) ?>;
+        var rawData = <?!= JSON.stringify(filteredData) ?>;
+        var timeZone = <?!= JSON.stringify(timeZone) ?>;
+        var buttons = <?!= JSON.stringify(buttons) ?>;
+        var entryViewable = <?!= JSON.stringify(entryViewable) ?>;
+        var hierarchyData = <?!= JSON.stringify(typeof hierarchy !== 'undefined' ? hierarchy : null) ?>;
+        var selectedEmployeeParam = <?!= JSON.stringify(typeof selectedEmployee !== 'undefined' ? selectedEmployee : '') ?>;
+
+        // Hierarchy scope tracking for under-working employees and their teams
+        var paramBranchMap = {};
+        var paramActiveAllowedEmails = new Set();
+        var paramActiveAllowedNames = new Set();
+        var paramActiveAllowedIds = new Set();
+
+        // NEW: Logic data for cell coloring
+        var logicData = <?!= JSON.stringify(logicData) ?>;
+        var logicColumnNames = <?!= JSON.stringify(logicColumnNames) ?>;
+
+        var lastRefreshTime = new Date();
+        var refreshTimer = null;
+        var currentAccessType = <?!= JSON.stringify(accessType || "") ?>;
+        var isFullAccess = (currentAccessType && (String(currentAccessType).toLowerCase() === 'full' || String(currentAccessType).toLowerCase() === 'yes'));
+        var currentPageParams = {
+            sheetName: <?!= JSON.stringify(sheetName) ?>,
+            externalId: <?!= JSON.stringify(externalId) ?>,
+            pageTitle: <?!= JSON.stringify(pageTitle) ?>,
+            rangeSpec: <?!= JSON.stringify(rangeSpec) ?>,
+            userName: <?!= JSON.stringify(userName) ?>,
+            role: <?!= JSON.stringify(role) ?>,
+        };
+
+        // "data" holds the full unfiltered dataset from row 4 onwards
+        var data = rawData.slice();
+        // We'll store the filtered subset here
+        var filteredData = data.slice();
+
+        // Instead of a single string per column, parse the row-2 cell into an array of tokens
+        // e.g. if row-2 cell = "Search,Count,Max,Hidden" then filterTypes[i] = ["Search","Count","Max","Hidden"]
+        var filterTypes = [];  // [CHANGED LINE: new array to hold arrays of tokens]
+
+        // Convert your filterTypesRaw (which is e.g. ["Search","DateRange","Hidden",...]) into arrays
+        for (var i = 0; i < filterTypesRaw.length; i++) {
+            var cell = filterTypesRaw[i] || "";
+            // Split by comma and trim
+            var tokens = cell.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            filterTypes.push(tokens);
+        }
+
+        // Holds objects describing each column's filter UI
+        var filterControls = [];
+
+        // Toggle to keep track of ascending/descending sorts
+        var sortAsc = true;
+
+        // Column width storage - persists during page interactions
+        var columnWidths = [];
+
+        // Initialize resizing
+        function initResize(e) {
+            e.preventDefault();
+
+            // Get current header and its index
+            var header = e.target.parentElement;
+            var headerIndex = Array.from(header.parentElement.children).indexOf(header);
+            var table = document.getElementById('dataTable');
+            var startX = e.pageX;
+            var startWidth = header.offsetWidth;
+
+            // Minimum width constraint - change minimum width
+            var minWidth = 100;
+
+            // Add resizing class to indicate active resize
+            document.body.classList.add('resizing');
+            header.classList.add('resizing');
+
+            // Add mousemove and mouseup event listeners
+            document.addEventListener('mousemove', resize);
+            document.addEventListener('mouseup', stopResize);
+
+            // Resize function - calculates new width and updates
+            function resize(e) {
+                var newWidth = Math.max(startWidth + (e.pageX - startX), minWidth);
+
+                // Update the width of the header
+                header.style.width = newWidth + 'px';
+
+                // Update all cells in this column
+                var cells = table.querySelectorAll(`tr td:nth-child(${headerIndex + 1})`);
+                cells.forEach(cell => {
+                    cell.style.width = newWidth + 'px';
+                });
+
+                // Store the width in our array for persistence
+                columnWidths[headerIndex] = newWidth;
+            }
+
+            // Stop resizing
+            function stopResize() {
+                document.body.classList.remove('resizing');
+                header.classList.remove('resizing');
+                document.removeEventListener('mousemove', resize);
+                document.removeEventListener('mouseup', stopResize);
+            }
+        }
+
+        // Apply stored column widths after table updates
+        function applyColumnWidths() {
+            var table = document.getElementById('dataTable');
+            var headers = table.querySelectorAll('th');
+
+            headers.forEach((header, index) => {
+                if (columnWidths[index]) {
+                    header.style.width = columnWidths[index] + 'px';
+
+                    // Also update all cells in this column
+                    var cells = table.querySelectorAll(`tr td:nth-child(${index + 1})`);
+                    cells.forEach(cell => {
+                        cell.style.width = columnWidths[index] + 'px';
+                    });
+                }
+            });
+        }
+
+        // -----------------------------------------------------------
+        // 0) Hierarchy & Under-working Employee Filter Setup
+        // -----------------------------------------------------------
+        function setupParamHierarchyFilter() {
+            var scopeBar = document.getElementById('paramHierarchyScopeBar');
+            var selectEl = document.getElementById('paramHierarchySelect');
+            var membersBadge = document.getElementById('paramMembersBadge');
+            var recordsBadge = document.getElementById('paramRecordsBadge');
+
+            if (!scopeBar || !selectEl) return;
+
+            var hasSubordinates = hierarchyData && hierarchyData.subordinates && hierarchyData.subordinates.length > 0;
+            var isAdmin = (currentPageParams.role && String(currentPageParams.role).toLowerCase() === 'admin') || isFullAccess;
+
+            if (!hierarchyData || (!hasSubordinates && !isAdmin)) {
+                scopeBar.style.display = 'none';
+                return;
+            }
+
+            scopeBar.style.display = 'none';
+
+            var optionsHtml = '';
+            var totalMembers = (isAdmin && hierarchyData.allCompanyUsers && hierarchyData.allCompanyUsers.length > 0)
+                ? hierarchyData.allCompanyUsers.length
+                : (hierarchyData.allowedEmails ? hierarchyData.allowedEmails.length : (hierarchyData.allCompanyUsers ? hierarchyData.allCompanyUsers.length : 1));
+            optionsHtml += '<option value="all">🌐 All Hierarchy (' + totalMembers + ' Members)</option>';
+            if (hierarchyData.self) {
+                optionsHtml += '<option value="self">👤 My Records Only (' + (hierarchyData.self.name || 'Self') + ')</option>';
+            }
+            if (hierarchyData.directReportees && hierarchyData.directReportees.length > 0) {
+                optionsHtml += '<option value="direct">👥 Direct Reportees (' + hierarchyData.directReportees.length + ' Members + Self)</option>';
+            }
+
+            var selfEmail = String((hierarchyData.self && hierarchyData.self.email) || currentPageParams.userName || '').toLowerCase().trim();
+            var allSubs = (isAdmin && hierarchyData.allCompanyUsers && hierarchyData.allCompanyUsers.length > 0)
+                ? hierarchyData.allCompanyUsers.filter(function (u) { return String(u.email || '').toLowerCase().trim() !== selfEmail; })
+                : ((hierarchyData.subordinates && hierarchyData.subordinates.length > 0) ? hierarchyData.subordinates : []);
+
+            // Helper to recursively find subordinates of any employee (strict exact match)
+            function getSubordinatesOf(mgrEmail, mgrName) {
+                var mEmail = String(mgrEmail || '').toLowerCase().trim();
+                var mPrefix = mEmail.indexOf('@') !== -1 ? mEmail.split('@')[0] : '';
+                var mName = String(mgrName || '').toLowerCase().trim();
+
+                var resultEmails = new Set();
+                var resultNames = new Set();
+                var visited = new Set();
+
+                function recurse(pEmail, pPrefix, pName) {
+                    allSubs.forEach(function (sub) {
+                        var sEmail = String(sub.email || '').toLowerCase().trim();
+                        if (!sEmail || visited.has(sEmail)) return;
+
+                        var sMgr = String(sub.manager || '').toLowerCase().trim();
+                        var sMgrPrefix = sMgr.indexOf('@') !== -1 ? sMgr.split('@')[0] : '';
+
+                        // Exact match against manager email, email prefix, or display name
+                        var isReportee = sMgr && (
+                            sMgr === pEmail ||
+                            (pPrefix && sMgr === pPrefix) ||
+                            (sMgrPrefix && sMgrPrefix === pPrefix) ||
+                            (pName && sMgr === pName)
+                        );
+
+                        if (isReportee) {
+                            visited.add(sEmail);
+                            resultEmails.add(sEmail);
+                            var subPrefix = sEmail.indexOf('@') !== -1 ? sEmail.split('@')[0] : '';
+                            if (subPrefix) resultEmails.add(subPrefix);
+
+                            var sName = String(sub.name || '').toLowerCase().trim();
+                            if (sName) resultNames.add(sName);
+
+                            recurse(sEmail, subPrefix, sName);
+                        }
+                    });
+                }
+                recurse(mEmail, mPrefix, mName);
+                return { emails: resultEmails, names: resultNames, count: visited.size };
+            }
+
+            paramBranchMap = {};
+            if (allSubs.length > 0) {
+                optionsHtml += '<optgroup label="── Under-working Employees & Teams ──">';
+                allSubs.forEach(function (sub) {
+                    var sEmail = String(sub.email || '').toLowerCase().trim();
+                    var sPrefix = sEmail.indexOf('@') !== -1 ? sEmail.split('@')[0] : '';
+                    var sName = String(sub.name || sEmail).trim();
+                    var sNameLower = sName.toLowerCase();
+                    var level = sub.level || 1;
+                    var indent = '— '.repeat(Math.max(0, level - 1));
+
+                    var teamData = getSubordinatesOf(sEmail, sNameLower);
+
+                    var branchKey = sEmail || sNameLower;
+                    var branchEmails = new Set();
+                    if (sEmail) branchEmails.add(sEmail);
+                    if (sPrefix) branchEmails.add(sPrefix);
+                    teamData.emails.forEach(function (e) { branchEmails.add(e); });
+
+                    var branchNames = new Set();
+                    if (sNameLower) branchNames.add(sNameLower);
+                    teamData.names.forEach(function (n) { branchNames.add(n); });
+
+                    var totalBranchMembers = 1 + teamData.count;
+
+                    var branchRecord = {
+                        emails: branchEmails,
+                        names: branchNames,
+                        name: sName,
+                        count: totalBranchMembers
+                    };
+
+                    if (sEmail) paramBranchMap[sEmail] = branchRecord;
+                    if (sPrefix) paramBranchMap[sPrefix] = branchRecord;
+                    if (sNameLower) paramBranchMap[sNameLower] = branchRecord;
+                    paramBranchMap[branchKey] = branchRecord;
+
+                    if (teamData.count > 0) {
+                        optionsHtml += '<option value="branch:' + branchKey + '">📁 ' + indent + sName + ' & Team (' + totalBranchMembers + ' Members)</option>';
+                    } else {
+                        optionsHtml += '<option value="branch:' + branchKey + '">👤 ' + indent + sName + '</option>';
+                    }
+                });
+                optionsHtml += '</optgroup>';
+            }
+
+            selectEl.innerHTML = optionsHtml;
+
+            if (selectedEmployeeParam) {
+                var cleanPreset = String(selectedEmployeeParam).toLowerCase().trim();
+                var foundOpt = Array.from(selectEl.options).find(function (opt) {
+                    return opt.value.toLowerCase().indexOf(cleanPreset) !== -1;
+                });
+                if (foundOpt) {
+                    selectEl.value = foundOpt.value;
+                }
+            }
+
+            selectEl.addEventListener('change', function () {
+                applyParamHierarchyFilter();
+            });
+
+            applyParamHierarchyFilter();
+        }
+
+        function applyParamHierarchyFilter() {
+            var selectEl = document.getElementById('paramHierarchySelect');
+            var membersBadge = document.getElementById('paramMembersBadge');
+            var recordsBadge = document.getElementById('paramRecordsBadge');
+            var selVal = selectEl ? selectEl.value : 'all';
+
+            paramActiveAllowedEmails.clear();
+            paramActiveAllowedNames.clear();
+            paramActiveAllowedIds.clear();
+
+            var isAdmin = (currentPageParams.role && String(currentPageParams.role).toLowerCase() === 'admin') || isFullAccess;
+            var memberCount = 0;
+            var targetBranchRecord = null;
+
+            // ── Auto-detect which column(s) contain name/email (user identity) ──
+            var userColIndices = [];
+            for (var c = 0; c < headers.length; c++) {
+                var hLow = String(headers[c] || '').toLowerCase().trim();
+                var iLow = String(columnIdentifiers[c] || '').toLowerCase().trim();
+                var isExcl = hLow.includes('process') || hLow.includes('task') || hLow.includes('step') ||
+                    hLow.includes('sheet') || hLow.includes('planned') || hLow.includes('status') ||
+                    hLow.includes('link') || hLow.includes('date') || hLow.includes('freq') ||
+                    iLow.includes('process') || iLow.includes('task') || iLow.includes('step') ||
+                    iLow.includes('status') || iLow.includes('link');
+                if (!isExcl) {
+                    if (hLow === 'name' || hLow === 'doer' || hLow === 'email' ||
+                        hLow.includes('doer') || hLow.includes('employee') || hLow.includes('user') || hLow.includes('assign') ||
+                        iLow === 'name' || iLow === 'doer' || iLow === 'email' ||
+                        iLow.includes('doer') || iLow.includes('employee') || iLow.includes('user')) {
+                        userColIndices.push(c);
+                    }
+                }
+            }
+            if (userColIndices.length === 0) userColIndices = [0];
+
+            // ── Build email→rowNames map from rawData so we match actual displayed values ──
+            // hierarchyData members have emails; rawData rows have display names.
+            // We cross-reference to ensure exact display-name matching works.
+            var emailToRowNames = {}; // email (lower) → Set of display name strings (lower) found in rawData
+
+            if (hierarchyData) {
+                var allMembers = [];
+                if (hierarchyData.self) allMembers.push(hierarchyData.self);
+                (hierarchyData.subordinates || []).forEach(function (s) { allMembers.push(s); });
+                (hierarchyData.allCompanyUsers || []).forEach(function (u) { allMembers.push(u); });
+
+                allMembers.forEach(function (m) {
+                    var em = String(m.email || '').toLowerCase().trim();
+                    var em2 = em.includes('@') ? em.split('@')[0] : '';
+                    var nm = String(m.name || '').toLowerCase().trim();
+                    if (!em) return;
+                    if (!emailToRowNames[em]) emailToRowNames[em] = new Set();
+                    if (nm) emailToRowNames[em].add(nm);
+                    if (em2) {
+                        if (!emailToRowNames[em2]) emailToRowNames[em2] = new Set();
+                        if (nm) emailToRowNames[em2].add(nm);
+                    }
+                });
+
+                // Cross-ref rawData: for any row whose user cell exactly matches a known email/prefix,
+                // record the display name from that row so we can match by name too.
+                rawData.forEach(function (row) {
+                    for (var k = 0; k < userColIndices.length; k++) {
+                        var cellRaw = String(row[userColIndices[k]] || '').trim();
+                        var cellLow = cellRaw.toLowerCase();
+                        if (!cellLow) continue;
+                        // If this cell is an email or email prefix that we know about
+                        if (emailToRowNames[cellLow]) {
+                            emailToRowNames[cellLow].add(cellLow);
+                        } else {
+                            // Cell is a display name — find which member it belongs to by checking hierarchy names
+                            allMembers.forEach(function (m) {
+                                var nm = String(m.name || '').toLowerCase().trim();
+                                var em = String(m.email || '').toLowerCase().trim();
+                                if (nm && (cellLow === nm || cellLow.startsWith(nm) || nm.startsWith(cellLow))) {
+                                    if (!emailToRowNames[em]) emailToRowNames[em] = new Set();
+                                    emailToRowNames[em].add(cellLow);
+                                    var em2 = em.includes('@') ? em.split('@')[0] : '';
+                                    if (em2) {
+                                        if (!emailToRowNames[em2]) emailToRowNames[em2] = new Set();
+                                        emailToRowNames[em2].add(cellLow);
+                                    }
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            // ── Helper: given a set of emails, populate allowed sets (emails + their row-names) ──
+            function seedAllowedFromEmails(emailSet) {
+                emailSet.forEach(function (e) {
+                    paramActiveAllowedEmails.add(e);
+                    if (emailToRowNames[e]) {
+                        emailToRowNames[e].forEach(function (n) { paramActiveAllowedNames.add(n); });
+                    }
+                });
+            }
+
+            // ── Populate allowed sets based on selection ──
+            if (!hierarchyData || !hierarchyData.self) {
+                if (!isAdmin && currentPageParams.userName) {
+                    var cu = String(currentPageParams.userName).toLowerCase().trim();
+                    seedAllowedFromEmails(new Set([cu, cu.includes('@') ? cu.split('@')[0] : cu]));
+                }
+                memberCount = 1;
+            } else if (selVal === 'all') {
+                if (isAdmin) {
+                    // Admin + all: show everything — handled below with data = rawData.slice()
+                    memberCount = hierarchyData.allCompanyUsers ? hierarchyData.allCompanyUsers.length : (hierarchyData.allowedEmails ? hierarchyData.allowedEmails.length : 1);
+                } else {
+                    var allAllowed = new Set();
+                    (hierarchyData.allowedEmails || []).forEach(function (e) {
+                        var ce = String(e).toLowerCase().trim();
+                        allAllowed.add(ce);
+                        if (ce.includes('@')) allAllowed.add(ce.split('@')[0]);
+                    });
+                    var se0 = String(hierarchyData.self.email || currentPageParams.userName || '').toLowerCase().trim();
+                    allAllowed.add(se0);
+                    if (se0.includes('@')) allAllowed.add(se0.split('@')[0]);
+                    seedAllowedFromEmails(allAllowed);
+                    (hierarchyData.allowedNames || []).forEach(function (n) { paramActiveAllowedNames.add(String(n).toLowerCase().trim()); });
+                    if (hierarchyData.self.name) paramActiveAllowedNames.add(String(hierarchyData.self.name).toLowerCase().trim());
+                    memberCount = hierarchyData.allowedEmails ? hierarchyData.allowedEmails.length : 1;
+                }
+            } else if (selVal === 'self') {
+                var se1 = String(hierarchyData.self.email || currentPageParams.userName).toLowerCase().trim();
+                seedAllowedFromEmails(new Set([se1, se1.includes('@') ? se1.split('@')[0] : se1]));
+                if (hierarchyData.self.name) paramActiveAllowedNames.add(String(hierarchyData.self.name).toLowerCase().trim());
+                memberCount = 1;
+            } else if (selVal === 'direct') {
+                var se2 = String(hierarchyData.self.email || currentPageParams.userName).toLowerCase().trim();
+                var drSet = new Set([se2, se2.includes('@') ? se2.split('@')[0] : se2]);
+                if (hierarchyData.self.name) paramActiveAllowedNames.add(String(hierarchyData.self.name).toLowerCase().trim());
+                (hierarchyData.directReportees || []).forEach(function (dr) {
+                    var de = String(dr.email || '').toLowerCase().trim();
+                    if (de) { drSet.add(de); if (de.includes('@')) drSet.add(de.split('@')[0]); }
+                    if (dr.name) paramActiveAllowedNames.add(String(dr.name).toLowerCase().trim());
+                });
+                seedAllowedFromEmails(drSet);
+                memberCount = 1 + (hierarchyData.directReportees ? hierarchyData.directReportees.length : 0);
+            } else if (selVal.indexOf('branch:') === 0 || selVal.indexOf('emp:') === 0) {
+                var targetKey = selVal.replace('branch:', '').replace('emp:', '').toLowerCase().trim();
+                targetBranchRecord = paramBranchMap[targetKey];
+                if (targetBranchRecord) {
+                    seedAllowedFromEmails(targetBranchRecord.emails);
+                    targetBranchRecord.names.forEach(function (n) { paramActiveAllowedNames.add(n); });
+                    memberCount = targetBranchRecord.count || 1;
+                }
+            }
+
+            // ── Filter rawData by allowed sets ──
+            if (selVal === 'all' && isAdmin) {
+                data = rawData.slice();
+            } else {
+                data = rawData.filter(function (row) {
+                    for (var k = 0; k < userColIndices.length; k++) {
+                        var cellRaw = String(row[userColIndices[k]] || '').trim();
+                        var cellLow = cellRaw.toLowerCase();
+                        if (!cellLow) continue;
+                        if (paramActiveAllowedEmails.has(cellLow)) return true;
+                        if (paramActiveAllowedNames.has(cellLow)) return true;
+                        var pref = cellLow.includes('@') ? cellLow.split('@')[0] : '';
+                        if (pref && paramActiveAllowedEmails.has(pref)) return true;
+                    }
+                    return false;
+                });
+            }
+
+            // ── Reset user-column filter, prune other filters ──
+            for (var f = 0; f < filterControls.length; f++) {
+                var fObj = filterControls[f];
+                if (!fObj) continue;
+                var isUserCol = userColIndices.indexOf(f) !== -1;
+                if (isUserCol) {
+                    fObj.selectedValues = [];
+                    if (fObj.control) {
+                        fObj.control.value = '';
+                        fObj.control.placeholder = (targetBranchRecord && targetBranchRecord.name)
+                            ? 'All (' + targetBranchRecord.name + ' Team)' : 'All';
+                    }
+                } else if (fObj.type === 'SearchFilter' && fObj.selectedValues && fObj.selectedValues.length > 0) {
+                    var colVals = new Set(data.map(function (r) { return String(r[f] || ''); }));
+                    fObj.selectedValues = fObj.selectedValues.filter(function (v) { return colVals.has(v); });
+                    if (fObj.selectedValues.length === 0) {
+                        if (fObj.control) { fObj.control.value = ''; fObj.control.placeholder = 'All'; }
+                    } else {
+                        if (fObj.control) fObj.control.value = fObj.selectedValues.join(', ');
+                    }
+                }
+            }
+
+            applyFilters();
+            renderTable(filteredData);
+            renderMetricBoxes();
+            updateSearchFilterDropdowns();
+
+            if (membersBadge) membersBadge.textContent = memberCount + (memberCount === 1 ? ' Member' : ' Members');
+            if (recordsBadge) recordsBadge.textContent = filteredData.length + (filteredData.length === 1 ? ' Record' : ' Records');
+        }
+
+
+        // -----------------------------------------------------------
+        // 1) Initialize the page
+        // -----------------------------------------------------------
+        function initParamPage() {
+            buildFilterUI();
+            buildTableHeader();
+
+            // Setup hierarchy dropdown and scope
+            setupParamHierarchyFilter();
+
+            var scopeBar = document.getElementById('paramHierarchyScopeBar');
+            if (!scopeBar || scopeBar.style.display === 'none') {
+                renderTable(filteredData);
+                renderMetricBoxes();
+            }
+
+            // Initialize column widths on first load
+            setTimeout(function () {
+                // Get the table headers
+                var headers = document.querySelectorAll('#dataTable th');
+
+                // Store the initial width of each column
+                headers.forEach((header, index) => {
+                    columnWidths[index] = Math.max(header.offsetWidth, 100); // Ensure minimum width - change minimum width
+                });
+
+                // Apply the initial widths
+                applyColumnWidths();
+            }, 200); // Give a slight delay to ensure the table is fully rendered
+
+            renderCustomButtons();
+            renderMetricBoxes();  // Render the metric boxes on initialization
+
+            // Set up refresh button and timer
+            document.getElementById('refreshBtn').addEventListener('click', refreshData);
+            startRefreshTimer();
+            updateLastRefreshedText();
+
+            // Add this line to calculate table height
+            adjustTableHeight();
+
+            // Filter toggle functionality
+            window.toggleFilters = function () {
+                var collapsible = document.getElementById('filterCollapsible');
+                var toggleBtn = document.getElementById('filterToggleBtn');
+
+                collapsible.classList.toggle('collapsed');
+                toggleBtn.classList.toggle('collapsed');
+
+                // Recalculate table height after transition
+                setTimeout(function () {
+                    adjustTableHeight();
+                }, 400);
+            };
+
+            // If you also had some `document.addEventListener('click', ...)` code, keep it here:
+            document.addEventListener('click', function (e) {
+                for (var i = 0; i < filterControls.length; i++) {
+                    var fObj = filterControls[i];
+                    if (!fObj || fObj.type !== 'SearchFilter') continue;
+                    if (fObj.wrapper && !fObj.wrapper.contains(e.target)) {
+                        closeDropdown(i);
+                    }
+                }
+            });
+        }
+
+        // -----------------------------------------------------------
+        // 2) Build the dynamic filter UI
+        // -----------------------------------------------------------
+        function buildFilterUI() {
+            var filtersContainer = document.getElementById('filters');
+            filtersContainer.innerHTML = '';
+
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                var tokenArr = filterTypes[i]; // e.g. ["Search","Hidden","Count"]
+                if (!tokenArr || tokenArr.length === 0) {
+                    filterControls[i] = null;
+                    continue;
+                }
+
+                // Check if the column is 'Hidden' but ALSO can have filters. We'll handle that carefully:
+                // We do want to build a filter if there's e.g. "Search" or "DateRange" or "SearchFilter"
+                // even if 'Hidden' is also included.
+                var hasHidden = tokenArr.includes('Hidden');
+                var hasSearch = tokenArr.includes('Search');
+                var hasSearchFilter = tokenArr.includes('SearchFilter');
+                var hasDateRange = tokenArr.includes('DateRange');
+
+                // If we have none of these relevant UI filters, skip building UI
+                if (!hasSearch && !hasSearchFilter && !hasDateRange) {
+                    filterControls[i] = null;
+                    continue;
+                }
+
+                // Build a container in the filter bar
+                var colDiv = document.createElement('div');
+                colDiv.className = 'col-md-3 mb-3';
+
+                // Create filter card container
+                var filterCard = document.createElement('div');
+                filterCard.className = 'filter-card';
+
+                var label = document.createElement('label');
+                label.className = 'form-label';
+                label.textContent = headers[i];
+                filterCard.appendChild(label);
+
+                // "Search" -> standard input
+                if (hasSearch) {
+                    var input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'form-control';
+                    input.placeholder = 'Type to search...';
+                    input.addEventListener('input', onFilterChange);
+                    filterCard.appendChild(input);
+
+                    filterControls[i] = {
+                        type: 'Search',
+                        control: input
+                    };
+                }
+
+                // "SearchFilter" -> auto-complete filter
+                if (hasSearchFilter) {
+                    var wrapper = document.createElement('div');
+                    wrapper.className = 'autocomplete-wrapper';
+
+                    var inputSF = document.createElement('input');
+                    inputSF.type = 'text';
+                    inputSF.className = 'form-control';
+                    inputSF.placeholder = 'All';
+
+                    // Add dropdown arrow icon
+                    var arrowIcon = document.createElement('span');
+                    arrowIcon.className = 'material-symbols-outlined dropdown-arrow';
+                    arrowIcon.textContent = 'expand_more';
+
+                    wrapper.appendChild(inputSF);
+                    wrapper.appendChild(arrowIcon);
+
+                    var suggestionsDiv = document.createElement('div');
+                    suggestionsDiv.className = 'autocomplete-suggestions list-group';
+                    wrapper.appendChild(suggestionsDiv);
+
+                    filterCard.appendChild(wrapper);
+
+                    // Compute full unique values from the entire dataset for this column.
+                    var uniqueMap = {};
+                    for (var r = 0; r < data.length; r++) {
+                        var val = data[r][i];
+                        if (val !== '') {
+                            uniqueMap[val] = true;
+                        }
+                    }
+                    var fullUniqueVals = Object.keys(uniqueMap).sort();
+
+                    filterControls[i] = {
+                        type: 'SearchFilter',
+                        control: inputSF,
+                        suggestionsContainer: suggestionsDiv,
+                        fullUniqueVals: fullUniqueVals,
+                        selectedValues: [],
+                        wrapper: wrapper
+                    };
+
+                    (function (index) {
+                        inputSF.addEventListener('focus', function () {
+                            // Clear text for typing, keep selections active implicitly
+                            this.value = "";
+                            openDropdown(index);
+                        });
+                        inputSF.addEventListener('click', function (e) {
+                            if (!filterControls[index].suggestionsContainer.classList.contains('open')) {
+                                openDropdown(index);
+                            }
+                            e.stopPropagation();
+                        });
+                        inputSF.addEventListener('input', function () {
+                            if (!filterControls[index].suggestionsContainer.classList.contains('open')) {
+                                openDropdown(index);
+                            }
+                            updateAutocompleteSuggestions(index, this.value);
+                        });
+                        inputSF.addEventListener('blur', function () {
+                            setTimeout(function () {
+                                var fObj = filterControls[index];
+                                if (!fObj) return;
+                                if (fObj.selectedValues.length === 0) {
+                                    fObj.control.value = "";
+                                    fObj.control.placeholder = 'All';
+                                } else {
+                                    fObj.control.value = fObj.selectedValues.join(', ');
+                                }
+                                closeDropdown(index);
+                            }, 200);
+                        });
+                    })(i);
+                }
+
+                // "DateRange"
+                if (hasDateRange) {
+                    // If we *also* have "Search" or "SearchFilter", we *could* show them all. Or skip. Up to you!
+                    // For the example, let's add a date range row below what we have so far:
+                    var rowDiv = document.createElement('div');
+                    rowDiv.className = 'd-flex justify-content-between align-items-center mt-2';
+
+                    var startInput = document.createElement('input');
+                    startInput.type = 'date';
+                    startInput.className = 'form-control';
+                    startInput.style.width = '47.5%';
+                    startInput.addEventListener('change', onFilterChange);
+
+                    var endInput = document.createElement('input');
+                    endInput.type = 'date';
+                    endInput.className = 'form-control';
+                    endInput.style.width = '47.5%';
+                    endInput.addEventListener('change', onFilterChange);
+
+                    rowDiv.appendChild(startInput);
+                    rowDiv.appendChild(endInput);
+                    filterCard.appendChild(rowDiv);
+
+                    // We'll store them in the same filterControls object.  
+                    // CAREFUL: If we already set filterControls[i] to "Search" or "SearchFilter," 
+                    // we need to combine them. Let's do that by an array of sub‐objects or just store 
+                    // them in the same fObj. For simplicity, let's store them together:
+                    if (!filterControls[i]) {
+                        filterControls[i] = { type: 'DateRange', start: startInput, end: endInput };
+                    } else {
+                        // We already have something. We'll store them as subfields.
+                        filterControls[i].dateRange = {
+                            start: startInput,
+                            end: endInput
+                        };
+                    }
+                }
+
+                colDiv.appendChild(filterCard);
+                filtersContainer.appendChild(colDiv);
+            }
+
+            // Hook up reset button
+            document.getElementById('resetBtn').addEventListener('click', resetFilters);
+            updateSearchFilterDropdowns();
+        }
+
+        // -----------------------------------------------------------
+        // 3) Build the Table Header
+        // -----------------------------------------------------------
+        function buildTableHeader() {
+            var theadRow = document.getElementById('tableHeader');
+            theadRow.innerHTML = '';
+
+            // Add view column if entryViewable is not empty
+            if (entryViewable) {
+                var thView = document.createElement('th');
+                thView.className = 'view-icon-cell';
+                thView.textContent = 'View';
+
+                // Add resize handle to the view column header
+                var viewResizer = document.createElement('div');
+                viewResizer.className = 'resizer';
+                viewResizer.addEventListener('mousedown', initResize);
+                thView.appendChild(viewResizer);
+
+                theadRow.appendChild(thView);
+            }
+
+            var visibleIndex = 0;
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                var tokenArr = filterTypes[i];
+                // If this column includes 'Hidden', we skip from display
+                var isHidden = (tokenArr && tokenArr.includes('Hidden'));
+                if (isHidden) continue;
+
+                var th = document.createElement('th');
+                th.textContent = headers[i];
+                (function (visIndex, colIndex) {
+                    th.addEventListener('click', function () {
+                        sortTable(visIndex, colIndex);
+                    });
+                })(visibleIndex, i);
+
+                // Add resize handle to each column header
+                var resizer = document.createElement('div');
+                resizer.className = 'resizer';
+                resizer.addEventListener('mousedown', initResize);
+                th.appendChild(resizer);
+
+                theadRow.appendChild(th);
+                visibleIndex++;
+            }
+
+        }
+
+        // -----------------------------------------------------------
+        // 4) Rendering the Table Rows
+        // -----------------------------------------------------------
+        function renderTable(dataArray) {
+            var tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            // Figure out how many columns are actually displayed
+            var displayedColumns = [];
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                var tokenArr = filterTypes[i];
+                if (tokenArr && tokenArr.includes('Hidden')) {
+                    // skip this column from actual display
+                } else {
+                    displayedColumns.push(i);
+                }
+            }
+
+            if (dataArray.length === 0) {
+                var trNoData = document.createElement('tr');
+                var tdNoData = document.createElement('td');
+                var extraCols = (entryViewable ? 1 : 0);
+                tdNoData.colSpan = displayedColumns.length + extraCols;
+                tdNoData.textContent = 'No records found.';
+                trNoData.appendChild(tdNoData);
+                tbody.appendChild(trNoData);
+                return;
+            }
+
+            for (var r = 0; r < dataArray.length; r++) {
+                var row = dataArray[r];
+                var tr = document.createElement('tr');
+
+                // Get the original row index from the last element of the row array
+                var actualRowIndex = row[row.length - 1]; // Last element contains original row index
+
+                // Add view icon cell if entryViewable is not empty
+                if (entryViewable) {
+                    var tdView = document.createElement('td');
+                    tdView.className = 'view-icon-cell';
+                    var viewIcon = document.createElement('span');
+                    viewIcon.className = 'material-symbols-outlined view-icon';
+                    viewIcon.textContent = 'visibility';
+
+                    // Add click handler to open the detail card
+                    (function (rowIndex) {
+                        viewIcon.addEventListener('click', function () {
+                            showDetailCard(rowIndex);
+                        });
+                    })(r);
+
+                    tdView.appendChild(viewIcon);
+                    tr.appendChild(tdView);
+                }
+
+                // For each displayed column (excluding the last element which is the row index)
+                for (var d = 0; d < displayedColumns.length; d++) {
+                    var c = displayedColumns[d];
+                    var cellText = String(row[c] || '');
+
+                    // Check if this column has 'DateRange' so we might want to format dates
+                    if (filterTypes[c].includes('DateRange')) {
+                        cellText = formatDate(cellText, timeZone);
+                    } else if (filterTypes[c].includes('DriveImage')) {
+                        // If it's a DriveImage column
+                        var thumbUrl = getDriveThumbnailUrl(cellText);
+                        if (thumbUrl) {
+                            var tdImg = document.createElement('td');
+                            var img = document.createElement('img');
+                            img.src = thumbUrl;
+                            img.alt = "User Image";
+                            img.style.width = "100px";
+                            img.style.height = "100px";
+                            img.style.cursor = "pointer";
+                            img.addEventListener('click', (function (url) {
+                                return function (e) {
+                                    window.open(url, '_blank');
+                                    e.stopPropagation();
+                                };
+                            })(cellText));
+                            tdImg.appendChild(img);
+                            tr.appendChild(tdImg);
+                            continue;
+                        }
+                    }
+
+                    var td = document.createElement('td');
+
+                    // NEW: Apply logic-based coloring
+                    var backgroundColor = getLogicColor(c, actualRowIndex);
+                    if (backgroundColor) {
+                        td.style.backgroundColor = backgroundColor;
+                    }
+
+                    if (cellText.match(/^https?:\/\//i)) {
+                        var link = document.createElement('a');
+                        link.href = cellText;
+                        link.target = '_blank';
+                        link.className = 'btn';
+                        link.style.backgroundColor = 'var(--link-color)';
+                        link.style.borderColor = 'var(--link-color)';
+                        link.style.color = 'white';
+                        link.style.padding = '6px 12px';
+                        link.style.borderRadius = '8px';
+                        link.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                        td.style.textAlign = 'center';
+                        td.appendChild(link);
+                    } else {
+                        td.textContent = cellText;
+                    }
+                    tr.appendChild(td);
+                }
+
+
+
+                tbody.appendChild(tr);
+            }
+
+            // Rest of the function remains the same...
+            setTimeout(function () {
+                const tableHeight = document.getElementById('dataTable').offsetHeight;
+                const tableContainer = document.querySelector('.table-container');
+                const computedStyle = window.getComputedStyle(tableContainer);
+                const maxHeight = parseInt(computedStyle.maxHeight);
+
+                if (tableHeight < maxHeight) {
+                    tableContainer.style.height = 'auto';
+                }
+            }, 0);
+
+            applyColumnWidths();
+        }
+
+        // NEW: Function to get logic-based color for a cell
+        function getLogicColor(columnIndex, rowIndex) {
+            var tokenArr = filterTypes[columnIndex];
+            if (!tokenArr) return null;
+
+            // Find logic reference in filter types
+            var logicRef = null;
+            for (var i = 0; i < tokenArr.length; i++) {
+                var token = tokenArr[i].trim();
+                if (logicColumnNames.includes(token)) {
+                    logicRef = token;
+                    break;
+                }
+            }
+
+            if (!logicRef) return null;
+
+            // Get color from logic data
+            if (logicData[rowIndex] && logicData[rowIndex][logicRef]) {
+                return logicData[rowIndex][logicRef];
+            }
+
+            return null;
+        }
+
+        // -----------------------------------------------------------
+        // 5) Sorting
+        // -----------------------------------------------------------
+        function sortTable(visibleColIndex, actualColIndex) {
+            // We want to sort by the actualColIndex in filteredData
+            // But note: "visibleColIndex" is just the order among non-Hidden columns. 
+            // The easiest approach is just to do the actual sort on `filteredData` by `actualColIndex`.
+
+            filteredData.sort(function (a, b) {
+                var valA = a[actualColIndex];
+                var valB = b[actualColIndex];
+                var dateA = new Date(valA);
+                var dateB = new Date(valB);
+
+                if (!isNaN(dateA.getTime()) && !isNaN(dateB.getTime())) {
+                    return sortAsc ? (dateA - dateB) : (dateB - dateA);
+                } else {
+                    var numA = parseFloat(valA);
+                    var numB = parseFloat(valB);
+                    if (!isNaN(numA) && !isNaN(numB)) {
+                        return sortAsc ? (numA - numB) : (numB - numA);
+                    } else {
+                        var strA = String(valA).toLowerCase();
+                        var strB = String(valB).toLowerCase();
+                        if (strA < strB) return sortAsc ? -1 : 1;
+                        if (strA > strB) return sortAsc ? 1 : -1;
+                        return 0;
+                    }
+                }
+            });
+
+            sortAsc = !sortAsc;
+            renderTable(filteredData);
+            renderMetricBoxes();
+
+            // After sorting and rendering
+            setTimeout(function () {
+                applyColumnWidths();
+            }, 0);
+        }
+
+        // -----------------------------------------------------------
+        // 6) Filter Logic
+        // -----------------------------------------------------------
+        function onFilterChange() {
+            applyFilters();
+            renderTable(filteredData);
+            renderMetricBoxes();
+            updateSearchFilterDropdowns();
+            var recordsBadge = document.getElementById('paramRecordsBadge');
+            if (recordsBadge) {
+                recordsBadge.textContent = filteredData.length + (filteredData.length === 1 ? ' Record' : ' Records');
+            }
+        }
+
+        function isRowMatch(row, excludeCol) {
+            // For each column that has filter tokens
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                if (i === excludeCol) continue;
+
+                var tokenArr = filterTypes[i];
+                if (!tokenArr || tokenArr.length === 0) continue;
+
+                // If it has "Search" or "SearchFilter"
+                var hasSearch = tokenArr.includes('Search');
+                var hasSearchFilter = tokenArr.includes('SearchFilter');
+                var hasDateRange = tokenArr.includes('DateRange');
+
+                var cellVal = row[i] || '';
+
+                // Check if we had assigned filterControls[i]
+                var fObj = filterControls[i];
+                if (!fObj) {
+                    continue;
+                }
+
+                // 1) “Search” text filter
+                if (hasSearch && fObj.type === 'Search') {
+                    var searchVal = fObj.control.value.trim().toLowerCase();
+                    if (searchVal && String(cellVal).toLowerCase().indexOf(searchVal) === -1) {
+                        return false;
+                    }
+                }
+
+                // 2) “SearchFilter” auto‐complete
+                if (hasSearchFilter && fObj.type === 'SearchFilter') {
+                    var selectedArr = fObj.selectedValues;
+                    if (selectedArr && selectedArr.length > 0) {
+                        var cellLower = String(cellVal).toLowerCase();
+                        var match = false;
+                        for (var c = 0; c < selectedArr.length; c++) {
+                            if (cellLower === selectedArr[c].toLowerCase()) {
+                                match = true;
+                                break;
+                            }
+                        }
+                        if (!match) return false;
+                    }
+                }
+
+                // 3) “DateRange”
+                if (hasDateRange) {
+                    var startVal, endVal;
+                    if (fObj.type === 'DateRange') {
+                        startVal = fObj.start.value;
+                        endVal = fObj.end.value;
+                    } else if (fObj.dateRange) {
+                        startVal = fObj.dateRange.start.value;
+                        endVal = fObj.dateRange.end.value;
+                    }
+
+                    if (startVal || endVal) {
+                        var cellDate = new Date(cellVal);
+                        if (isNaN(cellDate.getTime())) {
+                            return false;
+                        }
+                        var filterStart = parseDateInput(startVal);
+                        var filterEnd = parseDateInput(endVal);
+                        if (filterStart && cellDate < filterStart) return false;
+                        if (filterEnd && cellDate > filterEnd) return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        function applyFilters() {
+            filteredData = data.filter(function (row) {
+                return isRowMatch(row, -1);
+            });
+
+            // After the filter is done
+            setTimeout(function () {
+                applyColumnWidths();
+            }, 0);
+        }
+
+        function updateSearchFilterDropdowns() {
+            // For each column that has “SearchFilter,” re‐build the list of possible suggestions if open
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                var tokenArr = filterTypes[i];
+                if (!tokenArr || !tokenArr.includes('SearchFilter')) continue;
+                var fObj = filterControls[i];
+                if (!fObj || fObj.type !== 'SearchFilter') continue;
+                if (fObj.suggestionsContainer.classList.contains('open')) {
+                    var currentText = fObj.control.value || '';
+                    updateAutocompleteSuggestions(i, currentText);
+                }
+            }
+        }
+
+        // -----------------------------------------------------------
+        // 7) Reset Filters
+        // -----------------------------------------------------------
+        function resetFilters() {
+            var hierSelect = document.getElementById('paramHierarchySelect');
+            var hierWasChanged = false;
+            if (hierSelect && hierSelect.value !== 'all') {
+                hierSelect.value = 'all';
+                hierWasChanged = true;
+            }
+
+            for (var i = 0; i < filterControls.length; i++) {
+                var fObj = filterControls[i];
+                if (!fObj) continue;
+
+                // If the column has “Search”
+                if (fObj.type === 'Search') {
+                    fObj.control.value = '';
+                }
+                // If the column has “SearchFilter”
+                if (fObj.type === 'SearchFilter') {
+                    fObj.control.value = '';
+                    fObj.control.placeholder = 'All';
+                    fObj.selectedValues = [];
+                    if (fObj.suggestionsContainer) {
+                        fObj.suggestionsContainer.innerHTML = '';
+                    }
+                    closeDropdown(i);
+                }
+                // If date range
+                if (fObj.type === 'DateRange') {
+                    fObj.start.value = '';
+                    fObj.end.value = '';
+                }
+                // Or if we have dateRange sub‐object
+                if (fObj.dateRange) {
+                    fObj.dateRange.start.value = '';
+                    fObj.dateRange.end.value = '';
+                }
+            }
+
+            if (hierWasChanged) {
+                applyParamHierarchyFilter();
+            } else {
+                applyFilters();
+                renderTable(filteredData);
+                renderMetricBoxes();
+                updateSearchFilterDropdowns();
+                var recordsBadge = document.getElementById('paramRecordsBadge');
+                if (recordsBadge) {
+                    recordsBadge.textContent = filteredData.length + (filteredData.length === 1 ? ' Record' : ' Records');
+                }
+            }
+        }
+
+        // -----------------------------------------------------------
+        // 8) Autocomplete: open & close
+        // -----------------------------------------------------------
+        function openDropdown(index) {
+            var fObj = filterControls[index];
+            if (!fObj) return;
+            var currentText = fObj.control.value || '';
+            updateAutocompleteSuggestions(index, currentText);
+            fObj.suggestionsContainer.classList.add('open');
+            if (fObj.wrapper) {
+                fObj.wrapper.style.zIndex = '99999';
+            }
+        }
+        function closeDropdown(index) {
+            var fObj = filterControls[index];
+            if (!fObj) return;
+            fObj.suggestionsContainer.classList.remove('open');
+            if (fObj.wrapper) {
+                fObj.wrapper.style.zIndex = '';
+            }
+        }
+
+        // -----------------------------------------------------------
+        // 9) Update suggestions for the “SearchFilter”
+        // -----------------------------------------------------------
+        function updateAutocompleteSuggestions(index, searchTerm) {
+            var fObj = filterControls[index];
+            if (!fObj) return;
+            var container = fObj.suggestionsContainer;
+
+            // Generate cross filtered data (ignoring this column's own filter)
+            var crossFilteredData = data.filter(function (row) {
+                return isRowMatch(row, index);
+            });
+
+            // Build a count map from crossFilteredData for that column
+            var countMap = {};
+            for (var r = 0; r < crossFilteredData.length; r++) {
+                var val = crossFilteredData[r][index];
+                if (val !== undefined && val !== '') {
+                    countMap[val] = (countMap[val] || 0) + 1;
+                }
+            }
+
+            var validUniqueVals = Object.keys(countMap);
+
+            // Include previously selected values so they can be unselected
+            if (fObj.selectedValues) {
+                fObj.selectedValues.forEach(function (sel) {
+                    if (!(sel in countMap)) {
+                        countMap[sel] = 0;
+                        if (!validUniqueVals.includes(sel)) {
+                            validUniqueVals.push(sel);
+                        }
+                    }
+                });
+            }
+
+            validUniqueVals.sort();
+
+            // Only show values that match searchTerm (if typed)
+            var filteredVals = validUniqueVals.filter(function (v) {
+                return v.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1;
+            });
+
+            container.innerHTML = '';
+
+            // "Select All" / "Clear All"
+            var selectAllDiv = document.createElement('div');
+            selectAllDiv.className = 'list-group-item list-group-item-action';
+            selectAllDiv.style.fontWeight = 'bold';
+            selectAllDiv.textContent = fObj.selectedValues.length > 0 ? "Clear Selections" : "Select All";
+            selectAllDiv.addEventListener('mousedown', function (e) {
+                e.preventDefault(); // Prevent blur on input
+                fObj.selectedValues = [];
+                fObj.control.value = "";
+                fObj.control.placeholder = 'All';
+                closeDropdown(index);
+                onFilterChange();
+                e.stopPropagation();
+            });
+            container.appendChild(selectAllDiv);
+
+            filteredVals.forEach(function (item) {
+                var count = countMap[item] || 0;
+                var isSelected = fObj.selectedValues.includes(item);
+
+                var itemDiv = document.createElement('div');
+                itemDiv.className = 'list-group-item list-group-item-action';
+                itemDiv.style.display = 'flex';
+                itemDiv.style.alignItems = 'center';
+
+                var checkIcon = document.createElement('span');
+                checkIcon.className = 'material-symbols-outlined';
+                checkIcon.style.marginRight = '8px';
+                checkIcon.style.fontSize = '20px';
+                checkIcon.textContent = isSelected ? 'check_box' : 'check_box_outline_blank';
+                checkIcon.style.color = isSelected ? 'var(--primary-color, var(--primary-color))' : '#888';
+
+                var leftSpan = document.createElement('span');
+                leftSpan.style.flex = '1';
+                leftSpan.textContent = item;
+
+                var rightSpan = document.createElement('span');
+                rightSpan.textContent = "(" + count + ")";
+
+                itemDiv.appendChild(checkIcon);
+                itemDiv.appendChild(leftSpan);
+                itemDiv.appendChild(rightSpan);
+
+                itemDiv.addEventListener('mousedown', function (e) {
+                    e.preventDefault(); // Prevent blur
+                    if (isSelected) {
+                        fObj.selectedValues = fObj.selectedValues.filter(function (v) { return v !== item; });
+                    } else {
+                        fObj.selectedValues.push(item);
+                    }
+                    onFilterChange();
+                    e.stopPropagation();
+                });
+                container.appendChild(itemDiv);
+            });
+            container.style.display = 'block';
+        }
+
+        // -----------------------------------------------------------
+        // 10) Date Helpers
+        // -----------------------------------------------------------
+        function formatDate(cellText, timeZone) {
+            var d = new Date(cellText);
+            if (isNaN(d.getTime())) return cellText;
+
+            var timeString = new Intl.DateTimeFormat('en-GB', {
+                timeZone: timeZone,
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }).format(d);
+
+            var dateString = new Intl.DateTimeFormat('en-GB', {
+                timeZone: timeZone,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(d);
+
+            // if time is exactly "00:00", just display the date
+            if (timeString === "00:00") {
+                return dateString;
+            } else {
+                return dateString + " " + timeString;
+            }
+        }
+
+        function parseDateInput(str) {
+            if (!str) return null;
+            var dashFormat = /^(\d{4})-(\d{2})-(\d{2})$/;
+            var slashFormat = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+            var matchDash = str.match(dashFormat);
+            if (matchDash) {
+                var yyyy = parseInt(matchDash[1], 10);
+                var mm = parseInt(matchDash[2], 10);
+                var dd = parseInt(matchDash[3], 10);
+                return new Date(yyyy, mm - 1, dd);
+            }
+            var matchSlash = str.match(slashFormat);
+            if (matchSlash) {
+                var dd2 = parseInt(matchSlash[1], 10);
+                var mm2 = parseInt(matchSlash[2], 10);
+                var yyyy2 = parseInt(matchSlash[3], 10);
+                return new Date(yyyy2, mm2 - 1, dd2);
+            }
+            var d = new Date(str);
+            return isNaN(d.getTime()) ? null : d;
+        }
+
+        // -----------------------------------------------------------
+        // 11) Drive Image Helper
+        // -----------------------------------------------------------
+        function getDriveThumbnailUrl(driveLink) {
+            if (!driveLink) return "";
+            var match = driveLink.match(/\/file\/d\/([^/]+)\//);
+            if (match && match[1]) {
+                var fileId = match[1];
+                return "https://drive.google.com/thumbnail?id=" + fileId + "&sz=200";
+            }
+            return "";
+        }
+
+        // -----------------------------------------------------------
+        // 12) Rendering Metric Boxes
+        // -----------------------------------------------------------
+        function renderMetricBoxes() {
+            var container = document.getElementById('metricContainer');
+            container.innerHTML = "";
+
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                var tokenArr = filterTypes[i];
+                if (!tokenArr || tokenArr.length === 0) continue;
+
+                // Check if there's any of the arithmetic metrics: Sum, Avg, Min, Max, Count
+                var hasSum = tokenArr.includes('Sum');
+                var hasAvg = tokenArr.includes('Avg');
+                var hasMin = tokenArr.includes('Min');
+                var hasMax = tokenArr.includes('Max');
+                var hasCount = tokenArr.includes('Count');
+
+                // If none, skip
+                if (!hasSum && !hasAvg && !hasMin && !hasMax && !hasCount) continue;
+
+                // We'll parse the numeric values in that column from filteredData
+                var countNums = 0, sumNums = 0;
+                var minVal = null, maxVal = null;
+
+                for (var r = 0; r < filteredData.length; r++) {
+                    var cell = filteredData[r][i];
+                    var num = parseFloat(cell);
+                    if (!isNaN(num)) {
+                        countNums++;
+                        sumNums += num;
+                        if (minVal === null || num < minVal) {
+                            minVal = num;
+                        }
+                        if (maxVal === null || num > maxVal) {
+                            maxVal = num;
+                        }
+                    }
+                }
+
+                // We'll show each metric in its own “box” or combine them? Up to you. 
+                // Suppose we show each metric as a separate box, all labeled with the column name. 
+                // Or group them. Let's do separate boxes for clarity:
+                var formatter = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+                if (hasCount) {
+                    var boxCount = createMetricBox(headers[i], 'Count', filteredData.length);
+                    container.appendChild(boxCount);
+                }
+                if (hasSum) {
+                    var boxSum = createMetricBox(headers[i], 'Sum', countNums > 0 ? formatter.format(sumNums) : '0.00');
+                    container.appendChild(boxSum);
+                }
+                if (hasAvg) {
+                    var avgVal = (countNums > 0) ? (sumNums / countNums) : 0;
+                    var boxAvg = createMetricBox(headers[i], 'Avg', countNums > 0 ? formatter.format(avgVal) : '0.00');
+                    container.appendChild(boxAvg);
+                }
+                if (hasMin) {
+                    var boxMin = createMetricBox(headers[i], 'Min', minVal !== null ? formatter.format(minVal) : '');
+                    container.appendChild(boxMin);
+                }
+                if (hasMax) {
+                    var boxMax = createMetricBox(headers[i], 'Max', maxVal !== null ? formatter.format(maxVal) : '');
+                    container.appendChild(boxMax);
+                }
+            }
+        }
+
+        function createMetricBox(colName, metricType, value) {
+            var box = document.createElement('div');
+            box.className = "metric-box";
+            // Column name (bold)
+            var columnSpan = document.createElement('span');
+            columnSpan.style.fontWeight = "bold";
+            columnSpan.textContent = colName;
+            box.appendChild(columnSpan);
+
+            // Metric type (italic)
+            var typeSpan = document.createElement('span');
+            typeSpan.style.fontStyle = "italic";
+            typeSpan.textContent = metricType + ":";
+            box.appendChild(typeSpan);
+
+            // Computed value
+            var valSpan = document.createElement('span');
+            valSpan.textContent = value;
+            box.appendChild(valSpan);
+
+            return box;
+        }
+
+        // -----------------------------------------------------------
+        // 13) Render Custom Buttons (the ones you pass in from code.gs)
+        // -----------------------------------------------------------
+        function renderCustomButtons() {
+            var container = document.getElementById('customButtonsContainer');
+            container.innerHTML = "";  // Clear old
+            buttons.forEach(function (btn) {
+                var b = document.createElement('button');
+                b.className = "btn btn-primary custom-btn";
+                b.textContent = btn.name;
+                b.onclick = function () {
+                    window.open(btn.url, '_blank');
+                };
+                container.appendChild(b);
+            });
+        }
+
+        // Refresh data function
+        function refreshData() {
+            // Show loading indicator
+            document.getElementById('refreshBtn').disabled = true;
+            document.getElementById('refreshBtn').innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Refreshing...';
+
+            // Get the access type from localStorage instead of the template variable
+            var storedAccessType = localStorage.getItem('currentSheetAccessType') || "";
+
+            var selHierarchy = document.getElementById('paramHierarchySelect');
+            var refreshParams = {
+                sheetName: currentPageParams.sheetName,
+                pageTitle: currentPageParams.pageTitle,
+                externalId: currentPageParams.externalId,
+                rangeSpec: currentPageParams.rangeSpec,
+                userName: currentPageParams.userName,
+                role: currentPageParams.role,
+                accessType: storedAccessType,
+                selectedEmployee: selHierarchy ? selHierarchy.value : ''
+            };
+
+            // Call the server
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    // Replace the current container with the new content
+                    document.getElementById('paramContainer').innerHTML = result;
+
+                    // Execute any scripts in the new content
+                    var scripts = document.getElementById('paramContainer').querySelectorAll('script');
+                    scripts.forEach(function (script) {
+                        eval(script.textContent);
+                    });
+
+                    // Update refresh time
+                    lastRefreshTime = new Date();
+                    updateLastRefreshedText();
+                })
+                .withFailureHandler(function (error) {
+                    alert('Error refreshing data: ' + error);
+                    document.getElementById('refreshBtn').disabled = false;
+                    document.getElementById('refreshBtn').innerHTML = '<i class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px;">refresh</i> Refresh';
+                })
+                .refreshParamData(refreshParams);
+        }
+
+        function startRefreshTimer() {
+            // Clear any existing timer
+            if (refreshTimer) {
+                clearInterval(refreshTimer);
+            }
+        }
+
+        function updateLastRefreshedText() {
+            const now = new Date();
+            const diffMs = now - lastRefreshTime;
+            const diffMins = Math.floor(diffMs / 60000);
+
+            const refreshedText = document.getElementById('lastRefreshedText');
+
+            if (diffMins < 1) {
+                refreshedText.textContent = 'Refreshed now';
+            } else if (diffMins === 1) {
+                refreshedText.textContent = 'Refreshed 1 minute ago';
+            } else {
+                refreshedText.textContent = `Refreshed ${diffMins} minutes ago`;
+            }
+
+            // Update the text every minute
+            window.refreshTextTimeout = setTimeout(updateLastRefreshedText, 60000);
+        }
+
+        function adjustTableHeight() {
+            // Get the navbar height (110px from your margin-top setting)
+            const navbarHeight = 110;
+
+            // Get the footer element - based on your main.html, it's 50px tall
+            const footerHeight = 50;
+
+            // Get any additional margins or padding
+            const additionalSpace = 20; // For margins, paddings, etc.
+
+            // Calculate the available height
+            const windowHeight = window.innerHeight;
+            const availableHeight = windowHeight - navbarHeight - footerHeight - additionalSpace;
+
+            // Apply the calculated MAX height to the table container
+            const tableContainer = document.querySelector('.table-container');
+            if (tableContainer) {
+                tableContainer.style.maxHeight = availableHeight + 'px';
+
+                // Remove any fixed height that might be set
+                tableContainer.style.height = 'auto';
+            }
+        }
+
+        // Call initially and on window resize
+        window.addEventListener('resize', adjustTableHeight);
+
+        // Add this function to ParamIndex.html, above or near the showDetailCard function
+        function columnToIndex(colRef) {
+            if (colRef.length === 1) {
+                // Single letter (A-Z)
+                return colRef.charCodeAt(0) - 65; // A=0, B=1, ...
+            } else if (!isNaN(colRef)) {
+                // If it's a number, use it directly (minus 1 to convert to 0-based)
+                return parseInt(colRef) - 1;
+            } else {
+                // Multi-letter column (AA, AB, etc.)
+                var result = 0;
+                for (var i = 0; i < colRef.length; i++) {
+                    result = result * 26 + (colRef.charCodeAt(i) - 64);
+                }
+                return result - 1; // Adjust to 0-based index
+            }
+        }
+
+        function showDetailCard(rowIndex) {
+            var overlay = document.getElementById('detailCardOverlay');
+            var card = document.getElementById('detailCard');
+            var cardContent = document.getElementById('detailCardContent');
+            var row = filteredData[rowIndex];
+
+            // Get original row index from the last element
+            var originalRowIndex = row[row.length - 1];
+
+            // Clear previous content
+            cardContent.innerHTML = '';
+
+            // Parse the entryViewable value using the new format (A,B,D),(C,E)
+            var viewConfig = entryViewable || "";
+
+            // Extract the two sections within parentheses
+            var labelDataColumns = [];
+            var tabularColumns = [];
+
+            // Match content inside first and second parentheses using regex
+            var matches = viewConfig.match(/\(([^)]*)\)\s*,\s*\(([^)]*)\)/);
+
+            if (matches) {
+                // First group - label-data format
+                if (matches[1] && matches[1].trim() !== "") {
+                    labelDataColumns = matches[1].split(',').map(function (col) {
+                        return col.trim();
+                    }).filter(Boolean);
+                }
+
+                // Second group - tabular format
+                if (matches[2] && matches[2].trim() !== "") {
+                    tabularColumns = matches[2].split(',').map(function (col) {
+                        return col.trim();
+                    }).filter(Boolean);
+                }
+            } else {
+                // Handle single parenthesis case like (A,B,C)
+                var singleMatch = viewConfig.match(/\(([^)]*)\)/);
+                if (singleMatch && singleMatch[1]) {
+                    labelDataColumns = singleMatch[1].split(',').map(function (col) {
+                        return col.trim();
+                    }).filter(Boolean);
+                }
+            }
+
+            // Get column index map (for both single letter and multi-letter columns)
+            var columnMap = {};
+            for (var i = 0; i < columnIdentifiers.length; i++) {
+                // Use the columnIdentifiers values instead of generating A, B, C...
+                // This will handle AA, AB, etc. correctly
+                columnMap[i] = i;
+
+                // Also map A->0, B->1, etc. for backward compatibility and easier reference
+                if (i < 26) {
+                    columnMap[String.fromCharCode(65 + i)] = i;
+                }
+            }
+
+            // First section: Label-data format (full width container)
+            if (labelDataColumns.length > 0) {
+                var labelDataSection = document.createElement('div');
+                labelDataSection.className = 'detail-section';
+                labelDataSection.style.width = '100%';
+                labelDataSection.style.display = 'flex';
+                labelDataSection.style.flexWrap = 'wrap';
+                labelDataSection.style.gap = '10px';
+
+                labelDataColumns.forEach(function (colRef) {
+                    // Convert column reference to index
+                    var colIndex;
+
+                    if (colRef.length === 1) {
+                        // Single letter: A, B, C...
+                        colIndex = columnMap[colRef];
+                    } else if (!isNaN(colRef)) {
+                        // Numeric index
+                        colIndex = parseInt(colRef);
+                    } else {
+                        // Multi-letter: AA, AB, etc.
+                        // Convert to 0-based index (A=0, B=1, ..., Z=25, AA=26, AB=27, etc.)
+                        var index = 0;
+                        for (var i = 0; i < colRef.length; i++) {
+                            index = index * 26 + (colRef.charCodeAt(i) - 64);
+                        }
+                        colIndex = index - 1; // Adjust to 0-based index
+                    }
+
+                    if (colIndex === undefined || colIndex < 0 || colIndex >= columnIdentifiers.length) return;
+
+                    var fieldDiv = document.createElement('div');
+                    fieldDiv.className = 'detail-field';
+                    fieldDiv.style.width = 'calc(50% - 10px)';
+                    fieldDiv.style.padding = '4px 8px';
+                    fieldDiv.style.boxSizing = 'border-box';
+
+                    var labelDiv = document.createElement('div');
+                    labelDiv.className = 'detail-label';
+                    labelDiv.style.fontWeight = 'bold';
+                    labelDiv.style.marginBottom = '5px';
+                    labelDiv.textContent = headers[colIndex];
+
+                    var valueDiv = document.createElement('div');
+                    valueDiv.className = 'detail-value';
+
+                    // Handle special formatting
+                    var cellValue = row[colIndex];
+                    if (filterTypes[colIndex].includes('DateRange')) {
+                        cellValue = formatDate(cellValue, timeZone);
+                    } else if (filterTypes[colIndex].includes('DriveImage')) {
+                        var thumbUrl = getDriveThumbnailUrl(cellValue);
+                        if (thumbUrl) {
+                            var img = document.createElement('img');
+                            img.src = thumbUrl;
+                            img.alt = "Image";
+                            img.style.width = "100px";
+                            img.style.height = "100px";
+
+                            // Remove background styling for the value div that contains images
+                            valueDiv.style.background = "none";
+                            valueDiv.style.border = "none";
+                            valueDiv.style.padding = "0";
+
+                            valueDiv.appendChild(img);
+                            fieldDiv.appendChild(labelDiv);
+                            fieldDiv.appendChild(valueDiv);
+                            labelDataSection.appendChild(fieldDiv);
+                            return;
+                        }
+                    }
+
+                    // Handle links
+                    if (String(cellValue).match(/^https?:\/\//i)) {
+                        var link = document.createElement('a');
+                        link.href = cellValue;
+                        link.target = '_blank';
+                        link.className = 'btn';
+                        link.style.backgroundColor = 'var(--link-color)';
+                        link.style.borderColor = 'var(--link-color)';
+                        link.style.color = 'white';
+                        link.style.padding = '8px 16px';
+                        link.style.borderRadius = '8px';
+                        link.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square me-2"></i> Click Here';
+
+                        // Style the valueDiv for the button
+                        valueDiv.style.background = 'none';
+                        valueDiv.style.border = 'none';
+                        valueDiv.style.padding = '0';
+                        valueDiv.appendChild(link);
+                    } else {
+                        valueDiv.textContent = cellValue || '';
+                    }
+
+                    fieldDiv.appendChild(labelDiv);
+                    fieldDiv.appendChild(valueDiv);
+                    labelDataSection.appendChild(fieldDiv);
+                });
+
+                cardContent.appendChild(labelDataSection);
+            }
+
+            // Second section: Tabular format (full width container)
+            if (tabularColumns.length > 0) {
+                var tableSection = document.createElement('div');
+                tableSection.className = 'detail-table-section';
+                tableSection.style.width = '100%';
+                tableSection.style.marginTop = '20px';
+                // tableSection.style.borderTop = '1px solid #eee';
+                tableSection.style.paddingTop = '20px';
+
+                // Create table wrapper for scrolling
+                var tableWrapper = document.createElement('div');
+                tableWrapper.style.width = '100%';
+                tableWrapper.style.maxHeight = '200px';
+                tableWrapper.style.overflowY = 'auto';
+                tableWrapper.style.overflowX = 'auto';
+                tableWrapper.style.border = '1px solid #dee2e6';
+                tableWrapper.style.borderRadius = '4px';
+
+                // Create table
+                var table = document.createElement('table');
+                table.className = 'table table-bordered table-sm';
+                table.style.width = '100%';
+                table.style.margin = '0';
+
+                // Table header row
+                var thead = document.createElement('thead');
+                var headerRow = document.createElement('tr');
+
+                // Track valid column indices
+                var validColIndices = [];
+
+                tabularColumns.forEach(function (colRef) {
+                    // Convert column reference to index
+                    var colIndex;
+
+                    if (colRef.length === 1) {
+                        // Single letter: A, B, C...
+                        colIndex = columnMap[colRef];
+                    } else if (!isNaN(colRef)) {
+                        // Numeric index
+                        colIndex = parseInt(colRef);
+                    } else {
+                        // Multi-letter: AA, AB, etc.
+                        // Convert to 0-based index
+                        var index = 0;
+                        for (var i = 0; i < colRef.length; i++) {
+                            index = index * 26 + (colRef.charCodeAt(i) - 64);
+                        }
+                        colIndex = index - 1; // Adjust to 0-based index
+                    }
+
+                    if (colIndex === undefined || colIndex < 0 || colIndex >= columnIdentifiers.length) return;
+
+                    validColIndices.push(colIndex);
+
+                    var th = document.createElement('th');
+                    th.textContent = headers[colIndex];
+                    th.style.backgroundColor = '#f8f9fa';
+                    th.style.position = 'sticky';
+                    th.style.top = '0';
+                    th.style.zIndex = '1';
+                    th.style.textAlign = 'center';
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                // Table data row
+                var tbody = document.createElement('tbody');
+                var dataRow = document.createElement('tr');
+
+                validColIndices.forEach(function (colIndex) {
+                    var td = document.createElement('td');
+
+                    // Handle special formatting
+                    var cellValue = row[colIndex];
+                    if (filterTypes[colIndex].includes('DateRange')) {
+                        cellValue = formatDate(cellValue, timeZone);
+                    } else if (filterTypes[colIndex].includes('DriveImage')) {
+                        var thumbUrl = getDriveThumbnailUrl(cellValue);
+                        if (thumbUrl) {
+                            var img = document.createElement('img');
+                            img.src = thumbUrl;
+                            img.alt = "Image";
+                            img.style.width = "50px";
+                            img.style.height = "50px";
+                            td.appendChild(img);
+                            dataRow.appendChild(td);
+                            return;
+                        }
+                    }
+
+                    // Handle links
+                    if (String(cellValue).match(/^https?:\/\//i)) {
+                        var link = document.createElement('a');
+                        link.href = cellValue;
+                        link.target = '_blank';
+                        link.className = 'btn';
+                        link.style.backgroundColor = 'var(--link-color)';
+                        link.style.borderColor = 'var(--link-color)';
+                        link.style.color = 'white';
+                        link.style.padding = '6px 12px';
+                        link.style.borderRadius = '8px';
+                        link.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                        td.style.textAlign = 'center';
+                        td.appendChild(link);
+                    } else {
+                        td.textContent = cellValue || '';
+                    }
+
+                    dataRow.appendChild(td);
+                });
+
+                tbody.appendChild(dataRow);
+                table.appendChild(tbody);
+
+                tableWrapper.appendChild(table);
+                tableSection.appendChild(tableWrapper);
+
+                cardContent.appendChild(tableSection);
+            }
+
+            // Show the overlay and card with animation
+            overlay.style.display = 'flex';
+            // Force reflow
+            void overlay.offsetWidth;
+
+            overlay.classList.add('show');
+            card.classList.add('show');
+
+            // Set up close handlers
+            document.getElementById('closeCard').onclick = closeDetailCard;
+            overlay.onclick = function (e) {
+                if (e.target === overlay) {
+                    closeDetailCard();
+                }
+            };
+
+            // Close on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeDetailCard();
+                }
+            });
+        }
+
+        function closeDetailCard() {
+            var overlay = document.getElementById('detailCardOverlay');
+            var card = document.getElementById('detailCard');
+
+            // Remove show classes to trigger animations
+            overlay.classList.remove('show');
+            card.classList.remove('show');
+
+            // After animation completes, hide the overlay
+            setTimeout(function () {
+                overlay.style.display = 'none';
+            }, 300);
+        }
+
+        // -----------------------------------------------------------
+        // 14) Finally, initialize
+        // -----------------------------------------------------------
+        initParamPage();
+    </script>
